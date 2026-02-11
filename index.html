@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estilo Urbano - Loja de Roupas Masculinas</title>
+    <style>
+        /* Reset básico para consistência */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Variáveis de cor para facilitar manutenção */
+        :root {
+            --primary-color: #000000; /* Preto */
+            --secondary-color: #FFFFFF; /* Branco */
+            --accent-color: #FFD700; /* Dourado */
+            --hover-color: #F5F5F5; /* Cinza claro para hover */
+        }
+
+        /* Corpo geral */
+        body {
+            font-family: 'Arial', sans-serif;
+            color: var(--primary-color);
+            background-color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #E6C200;
+            transform: scale(1.05);
+        }
+
+        /* Seção Hero */
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); /* Imagem de modelo masculino */
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--secondary-color);
+            padding: 20px;
+            margin-top: 80px; /* Compensar header fixo */
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero .btn {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .hero .btn:hover {
+            background-color: #E6C200;
+            transform: scale(1.05);
+        }
+
+        /* Seção Produtos */
+        .products {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .products h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product {
+            background-color: var(--secondary-color);
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .product img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product h3 {
+            font-size: 20px;
+            margin: 15px 0;
+            color: var(--primary-color);
+        }
+
+        .product p {
+            font-size: 14px;
+            color: #666;
+            margin: 0 15px 10px;
+        }
+
+        .product .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin: 10px 0;
+        }
+
+        .product .btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 15px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .product .btn:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        /* Seção Sobre */
+        .about {
+            padding: 50px 20px;
+            background-color: var(--hover-color);
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .about p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #666;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-bottom: 10px;
+        }
+
+        .social-links a {
+            color: var(--accent-color);
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Botão WhatsApp Flutuante */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: var(--secondary-color);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 10px;
+            }
+
+            nav ul {
+                margin-top: 10px;
+            }
+
+            nav ul li {
+                margin-left: 10px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products h2, .about h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">Estilo Urbano</div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#products">Camisas</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#footer">Contato</a></li>
+            </ul>
+        </nav>
+        <button class="btn-whatsapp" onclick="window.open('https://wa.me/98985943214?text=Olá%2C%20quero%20comprar%20uma%20camisa', '_blank')">Comprar pelo WhatsApp</button>
+    </header>
+
+    <!-- Seção Hero -->
+    <section id="hero" class="hero">
+        <h1>Estilo que impõe respeito</h1>
+        <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">Ver Coleção</button>
+    </section>
+
+    <!-- Seção Produtos -->
+    <section id="products" class="products">
+        <h2>Camisas Masculinas</h2>
+        <div class="product-grid">
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Camisa Social Slim Preta">
+                <h3>Camisa Social Slim Preta</h3>
+                <p>Camisa elegante para ocasiões formais, tecido de alta qualidade.</p>
+                <div class="price">R$ 89,90</div>
+                <button class="btn" onclick="window.open('https://wa.me/98985943214?text=Olá%2C%20quero%20comprar%20a%20Camisa%20Social%20Slim%20Preta', '_blank')">Comprar no WhatsApp</button>
+            </div>
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Camisa Casual Branca Premium">
+                <h3>Camisa Casual Branca Premium</h3>
+                <p>Versátil e confortável, ideal para o dia a dia.</p>
+                <div class="price">R$ 79,90</div>
+                <button class="btn" onclick="window.open('https://wa.me/98985943214?text=Olá%2C%20quero%20comprar%20a%20Camisa%20Casual%20Branca%20Premium', '_blank')">Comprar no WhatsApp</button>
+            </div>
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Camisa Estampada Verão">
+                <h3>Camisa Estampada Verão</h3>
+                <p>Estampa vibrante para os dias quentes, leve e fresca.</p>
+                <div class="price">R$ 69,90</div>
+                <button class="btn" onclick="window.open('https://wa.me/98985943214?text=Olá%2C%20quero%20comprar%20a%20Camisa%20Estampada%20Verão', '_blank')">Comprar no WhatsApp</button>
+            </div>
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Camisa Polo Masculina Azul">
+                <h3>Camisa Polo Masculina Azul</h3>
+                <p>Clássica e esportiva, perfeita para qualquer ocasião.</p>
+                <div class="price">R$ 59,90</div>
+                <button class="btn" onclick="window.open('https://wa.me/98985943214?text=Olá%2C%20quero%20comprar%20a%20Camisa%20Polo%20Masculina%20Azul', '_blank')">Comprar no WhatsApp</button>
+            </div>
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1506629905607-0b3b5b4b4b4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Camisa Linho Elegance">
+                <h3>Camisa Linho Elegance</h3>
+                <p>Feita de linho premium, elegante e respirável.</p>
+                <div class="price">R$ 99,90</div>
+                <button class="btn" onclick="window.open('https://wa.me/98985943214?text=Olá%2C%20quero%20comprar%20a%20Camisa%20Linho%20Elegance', '_blank')">Comprar no WhatsApp</button>
+            </div>
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Camisa Street Oversized">
+                <h3>Camisa Street Oversized</h3>
+                <p>Estilo urbano oversized, confortável e moderno.</p>
+                <div class="price">R$ 84,90</div>
+                <button class="btn" onclick="window.open('https://wa.me/98985943214?text=Olá%2C%20quero%20comprar%20a%20Camisa%20Street%20Oversized', '_blank')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section id="about" class="about">
+        <h2>Sobre a Loja</h2>
+        <p>Na Estilo Urbano, oferecemos roupas masculinas de alta qualidade, com foco em estilo e conforto. Garantimos entrega rápida em toda São Luís - MA e satisfação total com nossa garantia de produto.</p>
+    </section>
+
+    <!-- Rodapé -->
+    <footer id="footer">
+        <div class="social-links">
+            <a href="https://instagram.com/estilourbano" target="_blank">Instagram</a>
+            <a href="https://wa.me/98985943214" target="_blank">WhatsApp</a>
+        </div>
+        <p>&copy; 2026 Estilo Urbano. Todos os direitos reservados. São Luís - MA</p>
+    </footer>
+
+    <!-- Botão WhatsApp Flutuante -->
+    <div class="whatsapp-float" onclick="window.open('https://wa.me/98985943214?text=Olá%2C%20quero%20comprar%20essa%20camisa', '_blank')">
+        <i>💬</i> <!-- Ícone simples de WhatsApp -->
+    </div>
+
+    <script>
+        // JavaScript para suavizar o scroll nos links do menu
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+  </html>
